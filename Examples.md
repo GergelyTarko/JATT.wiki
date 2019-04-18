@@ -74,4 +74,39 @@ static void Main(string[] args)
     }
 }
 
+private static void Client_OnWelcomeMsgReceived(ServerDetails serverDetails)
+{
+    Console.WriteLine("[Client]\tWelcome message received");
+}
+
+private static void Client_OnTransmissionEnd(byte[] data)
+{
+    Console.WriteLine("[Client]\tTransmission end: {0}" , Message.MessageEncoding.GetString(data));
+}
+
+private static void Client_OnRegisterFailed(string error)
+{
+    Console.WriteLine("[Client]\tRegister failed for reason: {0}" , error);
+}
+
+private static void Client_OnRegistered()
+{
+    Console.WriteLine("[Client]\tRegistered");
+}
+
+private static void Client_OnMessageReceived(Message message)
+{
+    Console.WriteLine("[Client]\tReceived: {0}", message.TextMessage);
+}
+
+private static void Client_OnDisconnected()
+{
+    Console.WriteLine("[Client]\tDisconnected");
+}
+
+private static void Client_OnConnected()
+{
+    Console.WriteLine("[Client]\tConnected");
+}
+
 ```
