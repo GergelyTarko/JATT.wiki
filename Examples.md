@@ -3,6 +3,7 @@
 static void Main(string[] args)
 {
     JATTServer server = new JATTServer();
+    server.Port = 7991;
     server.UseAuth = true;
     server.UseEcho = true;
     server.EnableDiscovery = true;
@@ -50,3 +51,27 @@ private static void Server_OnClientConnected(JATTServer.Connection client)
 ```
 
 ## Client
+```c#
+static void Main(string[] args)
+{
+    JATTClient client = new JATTClient();
+    client.UseEcho = true;
+    client.OnConnected += Client_OnConnected;
+    client.OnDisconnected += Client_OnDisconnected;
+    client.OnMessageReceived += Client_OnMessageReceived;
+    client.OnRegistered += Client_OnRegistered;
+    client.OnRegisterFailed += Client_OnRegisterFailed;
+    client.OnTransmissionEnd += Client_OnTransmissionEnd;
+    client.OnWelcomeMsgReceived += Client_OnWelcomeMsgReceived;
+    client.Identifier = "Client1";
+    client.Password = "123";
+
+                
+    if (client.ConnectAndAuth("127.0.0.1", 7991))
+    {
+        client.SendMessage("Hello server!");
+        client.Disconnect();
+    }
+}
+
+```
