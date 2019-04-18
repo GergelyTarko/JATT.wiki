@@ -1,0 +1,52 @@
+## Server
+```c#
+static void Main(string[] args)
+{
+    JATTServer server = new JATTServer();
+    server.UseAuth = true;
+    server.UseEcho = true;
+    server.EnableDiscovery = true;
+    server.Password = "123";
+    server.WelcomeMessage = "Test Server";
+    server.OnClientConnected += Server_OnClientConnected;
+    server.OnMessageReceived += Server_OnMessageReceived;
+    server.OnClientDisconnected += Server_OnClientDisconnected;
+    server.OnTransmissionEnd += Server_OnTransmissionEnd;
+    server.OnClientRegistered += Server_OnClientRegistered;
+	
+	
+    server.Start();
+	
+    Console.ReadLine();
+	
+    server.Stop();
+}
+
+private static void Server_OnClientRegistered(JATTServer.Connection client)
+{
+    Console.WriteLine("[Server]\t{0} registered", client.Identifier);
+}
+
+private static void Server_OnTransmissionEnd(JATTServer.Connection client, byte[] data)
+{
+    Console.WriteLine("[Server]\tTransmission end: {0}", Message.MessageEncoding.GetString(data));
+}
+
+private static void Server_OnClientDisconnected(JATTServer.Connection client)
+{
+    Console.WriteLine("[Server]\t{0} has disconnected", client.Identifier);
+}
+
+private static void Server_OnMessageReceived(JATTServer.Connection client, Message message)
+{
+    Console.WriteLine("[Server]\tReceived: {0} from: {1}", message.TextMessage, client.Identifier);
+}
+
+private static void Server_OnClientConnected(JATTServer.Connection client)
+{
+    Console.WriteLine("[Server]\tA client has connected");
+}
+
+```
+
+## Client
