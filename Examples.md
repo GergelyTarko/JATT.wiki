@@ -110,7 +110,3 @@ private static void Client_OnConnected()
 }
 
 ```
-
-
-Find servers on the network:
-[Imgur](https://i.imgur.com/1JtOED3.gifv)
